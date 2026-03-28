@@ -1,0 +1,51 @@
+:root {
+    --cyan: #350357;
+    --bg: #020202;
+    --border: rgba(51, 1, 61, 0.4);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+body { background: var(--bg); color: #fff; overflow-x: hidden; }
+
+/* Fumée & Grille */
+#canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.grid-background {
+    position: fixed; inset: 0; z-index: -1;
+    background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), 
+                      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 50px 50px;
+}
+
+/* Nav */
+nav { display: flex; justify-content: space-between; padding: 30px 10%; align-items: center; position: relative; z-index: 10; }
+.logo { font-size: 1.8rem; font-weight: 900; }
+.logo span { color: var(--cyan); text-shadow: 0 0 15px var(--cyan); }
+nav ul { display: flex; list-style: none; gap: 35px; }
+nav ul li a { text-decoration: none; color: #777; font-weight: 700; transition: 0.3s; font-size: 0.8rem; text-transform: uppercase; }
+nav ul li a:hover, nav ul li a.active { color: #fff; text-shadow: 0 0 10px #fff; }
+
+/* Accueil */
+.hero { display: flex; align-items: center; height: 85vh; padding: 0 10%; position: relative; z-index: 10; }
+.hero-text { flex: 1; }
+.hero-text h1 { font-size: 5rem; font-weight: 900; line-height: 0.9; }
+.hero-text h1 span { color: transparent; -webkit-text-stroke: 1.5px var(--cyan); }
+.btn-main { margin-top: 30px; padding: 18px 40px; background: #fff; color: #000; text-decoration: none; font-weight: 800; border-radius: 4px; display: inline-block; transition: 0.3s; }
+.btn-main:hover { background: var(--cyan); box-shadow: 0 0 40px var(--cyan); }
+
+/* Logo qui tourne */
+.logo-container { flex: 1; display: flex; justify-content: center; position: relative; }
+.central-logo { width: 350px; border-radius: 50%; border: 2px solid var(--cyan); animation: rotateY 12s linear infinite; }
+@keyframes rotateY { from { transform: rotateY(0deg); } to { transform: rotateY(360deg); } }
+
+/* Cartes avec contours propres */
+.content-page { padding: 80px 10%; position: relative; z-index: 10; }
+.page-title { text-align: center; font-size: 4rem; margin-bottom: 60px; font-weight: 900; }
+.page-title span { color: var(--cyan); }
+.rules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+.card {
+    background: rgba(255, 255, 255, 0.03); border: 2px solid var(--border);
+    border-radius: 15px; padding: 40px; transition: 0.4s;
+}
+.card:hover { border-color: var(--cyan); transform: translateY(-10px); background: rgba(0, 242, 255, 0.05); box-shadow: 0 0 30px rgba(0,242,255,0.2); }
+.card h3 { color: var(--cyan); margin-bottom: 15px; text-transform: uppercase; letter-spacing: 1px; }
+.card p { color: #bbb; line-height: 1.6; }
